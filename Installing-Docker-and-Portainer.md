@@ -41,7 +41,7 @@ We need to create an image containing Ros melodic and all the other dependencies
 Download the docker file from this : https://github.com/kanishkaganguly/GettingStarted/blob/main/docker/ros_starter.Dockerfile
 If you observe, we first installed an image using From statement and then started building layers on top of it which are our dependencies. This is how docker images are built.
 Run the above docker file by using this command:
-docker build -t <nameoftheimage> <docker_file - path>
+DOCKER_BUILDKIT=1 docker build -t ros_image -f ros_starter.Dockerfile .
 This creates an image that has all the dependencies we require.
 all the necessary launch and working files are there in the folder UR3 which is located in the native os.
 
