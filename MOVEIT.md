@@ -4,7 +4,7 @@ In order to change the position of the arm on top of a table, we need to change 
 
 
 
-# MOVEGROUP
+# Move_group
  Overview of how MoveIt works: https://moveit.ros.org/documentation/concepts/
 
 
@@ -51,6 +51,14 @@ planning_scene_msg.is_diff = true;
         loop_rate.sleep();
     }
  ```
+
+# Miscellaneous and errors
+
+The cmakelist contains our project folder name as ur3e_examples and executable file name as example. So, to run the main file
+
+```console
+rosrun ur3e_examples example
+``` 
 
 
 
