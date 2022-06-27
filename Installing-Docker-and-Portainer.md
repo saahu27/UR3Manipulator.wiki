@@ -1,10 +1,35 @@
 # Installing Docker and Portainer
-## Native System Dependencies:
 
-Ubuntu 18.04
-Docker can be used in windows Linux and mac. 
-Linux is Preferred and recommended as we interact with real systems, native OS makes less time spent in debugging.
-Run the following commands to install docker in your ubuntu 18.04
+The following instructions are for a Linux system. For other systems, refer [the official Docker installation page](https://docs.docker.com/engine/install/). Docker can be installed in Windows, macOS and Linux. Linux is preferred and recommended as we interact with real systems.
+
+## Uninstall old versions
+Run the following command to ensure that any older version of docker installed in your system is uninstalled.
+```console
+sudo apt-get remove docker docker-engine docker.io containerd runc
+```
+It's OK if `apt-get` reports that none of these packages are installed.
+
+## Set up the repository
+1. Update the `apt` package index and install packages to allow `apt` to use a repository over HTTPS:
+```console
+sudo apt-get update
+sudo apt-get install \
+     apt-transport-https \
+     ca-certificates \
+     curl \
+     gnupg \
+     lsb-release
+```
+2. Add docker's official GPG key:
+```console
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+```
+3. Use the following command to set up the repository:
+```console
+echo \
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
 
 ‘’’
 sudo apt update
@@ -41,7 +66,7 @@ We need to create an image containing Ros melodic and all the other dependencies
 Download the docker file from this : https://github.com/kanishkaganguly/GettingStarted/blob/main/docker/ros_starter.Dockerfile
 If you observe, we first installed an image using From statement and then started building layers on top of it which are our dependencies. This is how docker images are built.
 Run the above docker file by using this command:
-DOCKER_BUILDKIT=1 docker build -t ros_image -f ros_starter.Dockerfile .
+docker build -t <nameoftheimage> <docker_file - path>
 This creates an image that has all the dependencies we require.
 all the necessary launch and working files are there in the folder UR3 which is located in the native os.
 
