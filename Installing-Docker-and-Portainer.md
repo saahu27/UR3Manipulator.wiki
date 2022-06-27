@@ -24,41 +24,56 @@ sudo apt-get install \
 ```console
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 ```
-3. Use the following command to set up the repository:
+3. Use the following command to set up the repository (replace `$(lsb_release -cs)` with the correct ubuntu codename. For example, ubuntu 18.04 is codenamed `bionic` and ubuntu 20.04 is codenamed `noetic`):
 ```console
 echo \
   "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
   $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ```
-
-‘’’
+## Install Docker Engine
+1. Update the `apt` package index, and install the latest version of Docker Engine and containerd:
+```console
 sudo apt update
-sudo apt install apt-transport-https ca-certificates curl software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add –
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
-sudo apt update
-sudo apt install docker-ce
-‘’’
-To check the status of the Docker:
-                                       sudo systemctl status docker 
-Once we install docker and we are inside an application, we must give this application the Sudo access each time to run the command given since by default docker commands can only be run by the root user or by the user in the docker group. The following commands add the user to the docker group.
-‘’’
-sudo usermod -aG docker ${USER}
-su - ${USER}
-‘’’
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+2. Verify the Docker Engine installation by running the `hello-world` image:
+```console
+sudo docker run hello-world
+```
+This command downloads a test image and runs it in a container. When the container runs, it prints a message and exits.
 
-After installing Docker, you need to install Portainer,  which is a tool to bypass the use of all the commands of Docker by giving us a user interface.
-PORTAINER INSTALLATION
-create the volume that Portainer Server will use to store its database
+## Post-installation steps
+You need to use `sudo` to run docker commands. Follow these steps to ensure that you don't need `sudo` to run docker containers.
+1. Create the `docker` group:
+```console
+sudo groupadd docker
+``` 
+2. Add your user to the `docker` group:
+```console
+sudo usermod -aG docker $USER
+```
+3. Log out and log back in to re-evaluate your group membership.
+4. Verify that you can run `docker` commands without `sudo`:
+```console
+docker run hello-world
+```
+5. If you encounter an error similar to `Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get http://%2Fvar%2Frun%2Fdocker.sock/v1.40/containers/json: dial unix /var/run/docker.sock: connect: permission denied` then run the following commands:
+```console
+sudo chmod 666 /var/run/docker.sock
+sudo systemctl restart docker
+```
+## Portainer Installation
+Portainer is a lightweight management UI which allows you to easily manage your different Docker environments. Follow these steps to install Portainer.
+
+1. Create a volume:
+```console
 docker volume create portainer_data
-download and install the Portainer Server container:
-docker run -d -p 8000:8000 -p 9443:9443 --name portainer \
-    --restart=always \
-    -v /var/run/docker.sock:/var/run/docker.sock \
-    -v portainer_data:/data \
-    portainer/portainer-ce:2.9.3
-log into your Portainer Server instance by opening a web browser and going to:
-https://localhost:9443/
+```
+2. Launch a new Portainer container:
+```console
+docker run -d -p 8000:8000 -p 9443:9443 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce
+```
+3. Go to [localhost:9443](https://localhost:9443/) on any browser.
 
 Image:
 Docker works by making use of something called containers and images. To know more about this, refer: https://www.docker.com/resources/what-container/
