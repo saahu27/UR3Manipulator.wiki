@@ -1,5 +1,3 @@
-# Connecting to UR3
-
 - In the Tablet of our manipulator, we need to run the external control program in order to pass commands to the robot. Load the ur caps program on the tablet and run it once our driver establishes the network in the next step.
 
 - Ros Driver launch: 
