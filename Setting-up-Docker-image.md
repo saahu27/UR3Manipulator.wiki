@@ -1,24 +1,36 @@
-Image:
-Docker works by making use of something called containers and images. To know more about this, refer: https://www.docker.com/resources/what-container/
-We need to create an image containing Ros melodic and all the other dependencies. To create an image we have two ways, one is the docker hub where we can directly pull images that already exists and the other is to create an image specific to our needs.
-Download the docker file from this : https://github.com/kanishkaganguly/GettingStarted/blob/main/docker/ros_starter.Dockerfile
-If you observe, we first installed an image using From statement and then started building layers on top of it which are our dependencies. This is how docker images are built.
-Run the above docker file by using this command:
-docker build -t <nameoftheimage> <docker_file - path>
-This creates an image that has all the dependencies we require.
-all the necessary launch and working files are there in the folder UR3 which is located in the native os.
+## Running a Docker container
 
+- Docker works by making use of something called containers and images. To know more about this, refer [this page](https://www.docker.com/resources/what-container/). 
+- This repository contains a dockerfile named `melodic_dockerfile.Dockerfile`. Run the following command to download it to your system:
+```console
+git clone https://github.com/saahu27/dockerfile.git
+```
+- If `git` is not installed in your system, run this command to install it:
+```console
+sudo apt-get install git
+```
+- Build an image from the given Dockerfile:
+```console
+DOCKER_BUILDKIT=1 docker build -t ur3e_image -f melodic_dockerfile.Dockerfile .
+```
+| Name, Shorthand   | Description                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------- |
+| `DOCKER_BUILDKIT=1` | Improvement in performance, storage management, feature functionality, and security |
+| `--tag`, `-t`     | Name and optionally a tag in the 'name:tag' format                                  |
+| `--file`, `-f`    | Name of the Dockerfile (Default is 'PATH/Dockerfile')                               |
+| `.`               | `PATH` is the current directory                                                     |
 
-
-Volume mapping and launching the container:
-we need to do something called volume mapping which lets us work with this folder in the container created from the above image.
-To launch the container:
-docker run -it --name <ContainerName> -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v <file path of the src folder in native>:<file path of the src folder in docker image>:rw  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --network=host --pid=cost  --privileged <image_name>:latest
--e = exec command which lets you run commands in the container terminal
-DISPLAY=:0 keeps the display in the native system
-LOCAL_USER_ID = 1000 : "tmux terminal address"
--v = volume mapping
-we run the container using the Unix socket. File-path - Not sure
-rw gives read-write access.
---privileged: runs as sudo
-Tmux is already on the docker file and would be installed in the image. Tmux lets you run multiple terminals at one instance.
+- Run the created Docker image:
+```console
+docker run -it -d --name UR3eContainer -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v /tmp/.X11-unix:/tmp/.X11-unix:rw --network=host --pid=host --privileged ur3e_image:latest
+```
+| Name, Shorthand                    | Description                                                                                                |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `-it`                              | allows interacting with the container once launched                                                        |
+| `-d`                               | detached mode, container exits when the root process used to run the container exits                       |
+| `--name`                           | name of the container                                                                                      |
+| `-e`                               | allows passing environment variables to the container                                                      |
+| `DISPLAY=:0`                       | used to specify the X server port, for graphical applications. Get the correct value using `echo $DISPLAY` |
+| `LOCAL_USER_ID=1000`               | used to specify the user ID for the container's user. Get the correct value using `echo ($id -u)`          |
+| `-v`                               | allows volume mounting                                                                                     |
+| `/tmp/.X11-unix:/tmp/.X11-unix:rw` | used to map the host's `/tmp/.X11-unix` folder to the `/tmp/.X11-unix` folder in the container using the `rw` read/write permission |
