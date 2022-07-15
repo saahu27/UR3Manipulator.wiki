@@ -39,8 +39,9 @@ docker run -it -d --name UR3eContainer -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v /t
 ```console
 docker run -it -d --name UR3eContainer -e DISPLAY=:0 -v /home/sahruday/Desktop/ur:/home/user/workspace/src --privileged ur3e_image:latest
 ```
-- To open the terminal in the container
+- To open the terminal of the container created
 ```console
 docker exec -it -u user UR3eContainer /bin/bash
 ```
+- Make sure there are no other containers with the same name that are already created. If they exit, remove them using commands or portainer.
 
