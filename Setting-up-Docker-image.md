@@ -34,3 +34,13 @@ docker run -it -d --name UR3eContainer -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v /t
 | `LOCAL_USER_ID=1000`               | used to specify the user ID for the container's user. Get the correct value using `echo ($id -u)`          |
 | `-v`                               | allows volume mounting                                                                                     |
 | `/tmp/.X11-unix:/tmp/.X11-unix:rw` | used to map the host's `/tmp/.X11-unix` folder to the `/tmp/.X11-unix` folder in the container using the `rw` read/write permission |
+
+- Run the created Docker image in native system:
+```console
+docker run -it -d --name UR3eContainer -e DISPLAY=:0 -v /home/sahruday/Desktop/ur:/home/user/workspace/src --privileged ur3e_image:latest
+```
+- To open the terminal in the container
+```console
+docker exec -it -u user UR3eContainer /bin/bash
+```
+
