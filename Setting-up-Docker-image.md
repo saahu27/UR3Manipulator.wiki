@@ -9,7 +9,7 @@ git clone https://github.com/saahu27/dockerfile.git
 ```console
 sudo apt-get install git
 ```
-- Build an image from the given Dockerfile:
+- Build an image from the given Dockerfile, Navigate to the directory where dockerfile exists:
 ```console
 DOCKER_BUILDKIT=1 docker build -t ur3e_image -f melodic_dockerfile.Dockerfile .
 ```
