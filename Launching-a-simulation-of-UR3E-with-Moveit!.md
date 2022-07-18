@@ -68,3 +68,45 @@ Launch the robot in gazebo:
  <arg name="spawn_z" value="$(arg spawn_z)"/>
 </include>
 ```
+## Launching Rviz and Moveit!
+By default, we are not in debug mode:
+```xml
+<arg name="debug" default="false" />
+```
+By default, hide joint state publisher's GUI:
+```xml
+<arg name="use_gui" default="false" />
+<arg name="use_rviz" default="true" />
+```
+Specify the planning pipeline:
+```xml
+<arg name="pipeline" default="ompl" />
+```
+By default, we will not load the robot description as it is already loaded while launching the robot in gazebo:
+```xml
+<arg name="load_robot_description" default="false"/>
+```
+We have the robot in simulation (gazebo), so publish it's joint states:
+```xml
+<node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher">
+ <param name="use_gui" value="false"/>
+ <rosparam param="source_list">[/joint_states]</rosparam>
+</node>
+```
+Run the main Moveit! executable with trajectory execution:
+```xml
+<include file="$(find ur3e_moveit_config)/launch/move_group.launch">
+ <arg name="allow_trajectory_execution" value="true"/>
+ <arg name="info" value="true"/>
+ <arg name="debug" value="$(arg debug)"/>
+ <arg name="pipeline" value="$(arg pipeline)"/>
+ <arg name="load_robot_description" value="$(arg load_robot_description)"/>
+</include>
+```
+Run Rviz and load the default config to see the state of the move_group node:
+```xml
+<include file="$(find ur3e_moveit_config)/launch/moveit_rviz.launch" if="$(arg use_rviz)">
+ <arg name="rviz_config" value="$(find ur3e_moveit_config)/launch/moveit.rviz"/>
+ <arg name="debug" value="$(arg debug)"/>
+</include>
+```
