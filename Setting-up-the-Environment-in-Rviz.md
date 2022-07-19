@@ -15,7 +15,7 @@ Here, we get the dimensions of the walls(length and width) around the manipulato
 </launch>
 ```
 In our ros node, we get these arguments by using:
-```cpp
+```python
 ros::NodeHandle n;
 n.getParam("/scene_setup/distance", distance);
 n.getParam("/scene_setup/width", width);
