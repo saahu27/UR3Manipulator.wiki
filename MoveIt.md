@@ -10,7 +10,7 @@ In order to change the position of the arm on top of a table, we need to change 
 
 # Adding Collision Objects to Robot Environment
 1. We have named our move group arm_move_group
-```console
+```cpp
 moveit::planning_interface::MoveGroupInterface arm_move_group("manipulator");
 ```
 2. MoveIt recognizes collision object of type moveit_msgs::CollisionObject with shapes of Box, Cylinder, Cone & Sphere.
@@ -38,7 +38,7 @@ std::string primitive_id = "box1";
 ```
 primitive_id is name of object,primitive_type is type of object. Here, we are passing a string of the type hardcoded so for ros to understand it we need to set this type to a datatype used by shape_msgs::SolidPrimitive. To do this we call the createCollisionObject().
 
-5. Movegroup gets information from the planning Scene. we need to add this collision object to the planning interface of our movegroup that is arm_move_group. To add we create a message to planning group of type moveit_msgs::PlanningScene planning_scene_msg. we call the addCollisionObjectToScene() and create this message.
+5. Movegroup gets information from the planning Scene. we need to add this collision object to the planning interface of our movegroup that is `arm_move_group`. To add we create a message to planning group of type `moveit_msgs::PlanningScene planning_scene_msg`. we call the `addCollisionObjectToScene()` and create this message.
 
 6. Now we need to publish this information to the movegroup.
 ```console
