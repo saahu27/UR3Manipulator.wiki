@@ -1,9 +1,4 @@
 
-# Changing the origin of spawn of UR3
-In order to change the position of the arm on top of a table, we need to change the origin of base link. Base Link coordinates are in the URDF file. URDF file is integrated with a XACRO file. change the dummy link cordinates between the base link of arm and the base link inertia. This allows us to spawn the robot in desired location.
-
-
-
 # Move_group
  Overview of how MoveIt works: https://moveit.ros.org/documentation/concepts/
 
