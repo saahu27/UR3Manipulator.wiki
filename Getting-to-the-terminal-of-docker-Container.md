@@ -13,6 +13,6 @@ docker exec -it -u user UR3eContainer /bin/bash
 4. Once you get into the terminal, we want to have multiple instances of this terminal. So, we use Tmux. so, inside the container termianal
 ```console
 tmux
-'''
+```
 5. Use Ctrl+a as a switch and then use the v and b keys to split the terminal vertically and horizontally.
 6. Once you split the terminal, you can move onto the setup documentation page.
