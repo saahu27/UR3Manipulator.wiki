@@ -5,7 +5,7 @@ sudo systemctl status docker
 ```
 Docker is kind of a virtual machine but more efficient. to learn more you can use this -> https://docs.docker.com/get-started/                               
 
-2. [Building Docker image](https://github.com/saahu27/UR3Manipulator/wiki/3.-Building-a-Docker-container)
+2. [Building Docker image](https://github.com/saahu27/UR3Manipulator/wiki/3.-Building-a-Docker-Image)
 
 - You need to build the image only once. Using this image we create containers.                                                                                      
 - These instructions are to be repeated only once.
