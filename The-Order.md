@@ -27,7 +27,10 @@ pwd
 - In this, we discuss how we can add collision objects to our environment.
 
 6. [Setting up the Environment](https://github.com/saahu27/UR3Manipulator/wiki/5.-Setting-up-the-environment-in-Rviz)
-- In this, we run the launch file, to see our setup in rviz.  
+- In this, we run the launch file, to see our setup in rviz.                                                                                              
 
-7. [Connecting to UR3](https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e)
+7. [Square trajectory](https://github.com/saahu27/UR3Manipulator/wiki/Square-trajectory-with-UR3e-Manipulator)
+
+8. [Circle trajectory](https://github.com/saahu27/UR3Manipulator/wiki/Circle-trajectory-with-UR3e-Manipulator)
+9. [Connecting to UR3](https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e)
 - These are set of commands that are needed to connect to the real UR3 manipulator robot.
