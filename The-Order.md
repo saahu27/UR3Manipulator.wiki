@@ -6,4 +6,6 @@
 
 4. Adding Collision Objects: https://github.com/saahu27/UR3Manipulator/wiki/MoveIt
 
-5. Connecting to UR3: https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e
+5. Setting up the Environment: https://github.com/saahu27/UR3Manipulator/wiki/5.-Setting-up-the-environment-in-Rviz 
+
+6. Connecting to UR3: https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e
