@@ -21,13 +21,13 @@ In the above command, **file path of src folder in native system** is to be repl
 pwd
 ```                                                                                       
 4. [Launching the simulations](https://github.com/saahu27/UR3Manipulator/wiki/4.-Launching-a-simulation-of-UR3E-with-Moveit!)                   
-- Here, we launch our UR3 manipulator in a simulation using a gazebo and Rviz.
+- Here, we launch our UR3 manipulator in a simulation using a gazebo and Rviz.\
 
-5. [Adding Collision Objects] (https://github.com/saahu27/UR3Manipulator/wiki/MoveIt) 
+5. [Adding Collision Objects](https://github.com/saahu27/UR3Manipulator/wiki/MoveIt) 
 - In this, we discuss how we can add collision objects to our environment.
 
-6. [Setting up the Environment] (https://github.com/saahu27/UR3Manipulator/wiki/5.-Setting-up-the-environment-in-Rviz)
+6. [Setting up the Environment](https://github.com/saahu27/UR3Manipulator/wiki/5.-Setting-up-the-environment-in-Rviz)
 - In this, we run the launch file, to see our setup in rviz.  
 
-7. [Connecting to UR3] (https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e)
+7. [Connecting to UR3](https://github.com/saahu27/UR3Manipulator/wiki/6.Connecting-to-UR3e)
 - These are set of commands that are needed to connect to the real UR3 manipulator robot.
