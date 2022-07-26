@@ -1,1 +1,1 @@
-Welcome to the UR3Manipulator wiki!
+Welcome to the UR3eManipulator wiki!
