@@ -1,6 +1,6 @@
 Follow these steps to perform a square trajectory with the UR3e Manipulator:
 
-1. Run the docker container following the instructions from [this page](https://github.com/saahu27/UR3Manipulator/wiki/3.-Setting-up-Docker-image). If you are already inside a container, go to step 2.
+1. Run the docker container following the instructions from [this page](https://github.com/saahu27/UR3Manipulator/wiki/4.-Running-a-Docker-Container). If you are already inside a container, go to step 2.
 
 2. Start a simulation environment and Moveit! following the instructions from [this page](https://github.com/saahu27/UR3Manipulator/wiki/4.-Launching-a-simulation-of-UR3E-with-Moveit!).
 
