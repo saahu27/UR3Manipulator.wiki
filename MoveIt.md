@@ -47,14 +47,6 @@ planning_scene_msg.is_diff = true;
     }
  ```
 
-# Miscellaneous and errors
-
-The cmakelist contains our project folder name as ur3e_examples and executable file name as example. So, to run the main file
-
-```console
-rosrun ur3e_examples example
-``` 
-
 
 
 
