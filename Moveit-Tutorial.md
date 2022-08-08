@@ -45,7 +45,7 @@ tmux new-session \; \split-window -v \; \split-window -h \; \select-pane -t 1 \;
 
 # Running the Code
 
-Now, split the terminal window into four sub-terminals using tmux. In one of those terminals, run the following command to start the gazebo simulation environment:
+In one of the terminals, run the following command to start the gazebo simulation environment:
 ```console
 roslaunch ur3e_setup ur3e_gazebo.launch z_height:=0.8
 ```
