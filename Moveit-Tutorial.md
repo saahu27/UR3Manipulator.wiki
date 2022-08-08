@@ -1,16 +1,16 @@
 # Move Group C++ Interface
 
-In Moveit, the simplest user interface is through the [MoveGroupInterface](http://docs.ros.org/en/noetic/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html) class. It provides easy to use functionality for most operations that a user may want to carry out, specifically setting joint or pose goals, creating motion plans, and moving the robot. The interface communicates over ROS topics, services and actions to the [MoveGroup Node](http://docs.ros.org/en/noetic/api/moveit_ros_move_group/html/annotated.html).
+In Moveit, the simplest user interface is through the [MoveGroupInterface](http://docs.ros.org/en/noetic/api/moveit_ros_planning_interface/html/classmoveit_1_1planning__interface_1_1MoveGroupInterface.html) class. It provides easy-to-use functionality for most operations that a user may want to carry out, specifically setting joint or pose goals, creating motion plans, and moving the robot. The interface communicates over ROS topics, services and actions to the [MoveGroup Node](http://docs.ros.org/en/noetic/api/moveit_ros_move_group/html/annotated.html).
 
 In this tutorial, you will use this interface to achieve three simple tasks:
 
-1. Move the robot to a joint target.
-2. Move the robot to a pose target.
-3. Move the robot to a pose target in a straight line.
+1. Move the robot to a joint target. (Forward kinematics)
+2. Move the robot to a pose target. (Inverse kinematics)
+3. Move the robot to a pose target in a straight line. (Trajectory generation and tracking)
 
 # Getting Started
 
-Before starting the tutorial, make sure that you have cloned this repository. Open a terminal and run the following command to allow GUIs running in a docker container to be visibe in the host pc:
+Before starting the tutorial, make sure that you have cloned this repository. Open a terminal and run the following command to allow GUIs running in a docker container to be visible on the host pc:
 ```console
 xhost +local:docker
 ```
@@ -25,7 +25,7 @@ source ~/workspace/devel/setup.bash
 
 # Running the Code
 
-Now, split the terminal window into four sub terminals using tmux. In one of those terminals, run the following command to start the gazebo simulation environment:
+Now, split the terminal window into four sub-terminals using tmux. In one of those terminals, run the following command to start the gazebo simulation environment:
 ```console
 roslaunch ur3e_setup ur3e_gazebo.launch z_height:=0.8
 ```
