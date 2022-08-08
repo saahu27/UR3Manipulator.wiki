@@ -28,7 +28,7 @@ cd UR3Manipulator/src
 ```
 Open the docker container:
 ```console
-docker run -it --rm --name UR3Container -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v $PWD:/home/user/workspace/src -v /tmp/.X11-unix:/tmp/.X11-unix:rw  --network=host --pid=host --privileged ur3e_image:latest
+docker run -it --rm --name UR3Container -e DISPLAY=:$DISPLAY -e LOCAL_USER_ID=1000 -v $PWD:/home/user/workspace/src -v /tmp/.X11-unix:/tmp/.X11-unix:rw  --network=host --pid=host --privileged ur3e_image:latest
 ```
 Once you are in the container, run the following command to build the packages in the workspace:
 ```console
