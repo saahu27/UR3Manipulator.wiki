@@ -10,7 +10,7 @@ In this tutorial, you will use this interface to achieve three simple tasks:
 
 # Getting Started
 
-Open a terminal using `Ctrl + Alt + T` and run the following command to allow GUIs running in a docker container to be visible on the host pc:
+Open a terminal using `Ctrl + Alt + t` and run the following command to allow GUIs running in a docker container to be visible on the host pc:
 ```console
 xhost +local:docker
 ```
