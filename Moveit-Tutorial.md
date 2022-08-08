@@ -10,17 +10,37 @@ In this tutorial, you will use this interface to achieve three simple tasks:
 
 # Getting Started
 
-Before starting the tutorial, make sure that you have cloned this repository. Open a terminal and run the following command to allow GUIs running in a docker container to be visible on the host pc:
+Open a terminal using `Ctrl + Alt + T` and run the following command to allow GUIs running in a docker container to be visible on the host pc:
 ```console
 xhost +local:docker
 ```
-Open a docker container and volume map the src folder from this repository to the src folder in the container. Once you are in the container, run the following command to build the packages in the workspace:
+Go to Documents folder:
+```console
+cd Documents
+```
+Clone this repository there:
+```console
+git clone https://github.com/saahu27/UR3Manipulator.git
+```
+Navigate to the `UR3Manipulator/src` directory:
+```console
+cd UR3Manipulator/src
+```
+Open the docker container:
+```console
+docker run -it --rm --name UR3Container -e DISPLAY=:0 -e LOCAL_USER_ID=1000 -v $PWD:/home/user/workspace/src -v /tmp/.X11-unix:/tmp/.X11-unix:rw  --network=host --pid=host --privileged ur3e_image:latest
+```
+Once you are in the container, run the following command to build the packages in the workspace:
 ```console
 catkin build
 ```
 Now, source the setup.bash file so that you can use those packages in this terminal:
 ```console
 source ~/workspace/devel/setup.bash
+```
+Split the terminal into four sub-terminals by running the following command:
+```console
+tmux new-session \; \split-window -v \; \split-window -h \; \select-pane -t 1 \; \split-window -h
 ```
 
 # Running the Code
