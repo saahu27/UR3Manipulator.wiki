@@ -27,7 +27,7 @@ Run the installation wizard:
 ```
 Follow the steps in the wizard and when prompted, select **custom installation**. When prompted to select components to install, select **SimpleLink MSP432 low power + performance MCUs**. Leave the debug probes at default selection, i.e., **Spectrum Digital Debug Probes and Boards**.
 
-## Installing Drivers for Launchpad
+## Post-Installation Steps:
 
 Run the following command in a terminal to navigate to the installation directory of Code Composer Studio (Assuming it is installed in your home directory):
 ```console
