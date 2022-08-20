@@ -25,3 +25,16 @@ Run the installation wizard:
 ```console
 ./ccs_setup_12.0.0.00009.run
 ```
+Follow the steps in the wizard and when prompted, select **custom installation**. When prompted to select components to install, select **SimpleLink MSP432 low power + performance MCUs**. Leave the debug probes at default selection, i.e., **Spectrum Digital Debug Probes and Boards**.
+
+## Installing Drivers for Launchpad
+
+Run the following command in a terminal to navigate to the installation directory of Code Composer Studio (Assuming it is installed in your home directory):
+```console
+cd ~/ti/ccs1200/ccs/install_scripts
+```
+Install the drivers:
+```console
+sudo ./install_drivers.sh 
+```
+Restart your system.
