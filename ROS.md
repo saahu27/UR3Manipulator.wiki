@@ -1,0 +1,6 @@
+- Every Node you develop will be a part of a ROS Package which implies there would be so many things to consider like writing launch files, getting user inputs, including executables, generating Cmakelists, editing package XML, etc during and/or after developing program nodes.
+- Try to understand what ROS is and where it fits in a Robotic system. Here are a few links [here](https://www.youtube.com/watch?v=GvKBa8DK_rc), [here](https://www.youtube.com/watch?v=UL1_Ue4rUWs)  and [here](https://www.youtube.com/watch?v=96XsJ7xfsS8).
+- Try and understand what each of these commands do: roscore, roscd, rosrun, roslaunch, rosnode, rostopic, rosbag, rosmsg etc. You could use [this](http://wiki.ros.org/ROS/CommandLineTools#rosservice) as reference.
+- Follow [this](http://wiki.ros.org/ROS/Tutorials/UnderstandingNodes) link to understand how rosnodes work.
+- Follow [this](http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics) tutorial to understand rostopic in detail.
+- Code up a simple publisher , subscriber node by following [this](http://wiki.ros.org/ROS/Tutorials/WritingPublisherSubscriber%28python%29) tutorial
