@@ -40,11 +40,25 @@ you can use the provided package xml file as ref for all the packages you develo
 - The configuration space of a manipulator is limited by its joint limits and type of joints. the length of the side should be within the range of reachable workspace.
 - It is best if you take these arguments as the user input from the terminal so that it is easier to experiment. You can do these by adding arguments to your launch file. navigate to sqaure.launch inside the package and observe the arguments.
 - Now, to perform the trajectory there are two parts to the planning problem. first is, moving our end-effector to one of the corners of our square to start the trajectory.
-- This can be done as explained in the previous tutorial to move to a pose goal where the desired pose target is one of the corners of square.
+- This can be done as explained in the previous tutorial to move to a pose goal where the desired pose target is one of the corners of square. 
+- To communicate over ROS msgs to specify our Pose target we use the msg type:
+```cpp
+geometry_msgs::Pose pose1;
+```
+- Now, we can specify our pose by,
+```cpp
+pose1.position.x = x_c - side/2;
+pose1.position.y = y_c + side/2;
+pose1.position.z = z_c;
+pose1.orientation.x = 0.707;
+pose1.orientation.y = 0.707;
+pose1.orientation.z = 0.0;
+pose1.orientation.w = 0.0;
+```
 ```cpp
 bool pose_plan_success;
 pose_plan_success = ArmController::planToPoseTarget(planning_options, arm_move_group, pose_target, pose_plan);
 ```
-- The second part is to plan a cartesian path from corner to corner. just like above.
+- The second part is to plan a cartesian path from corner to corner. Just like above. we recommend using planning options and setting the velocity scaling to be slow to increase the accuracy at first and then experiment with velocity and acceleration scaling.
 
 
