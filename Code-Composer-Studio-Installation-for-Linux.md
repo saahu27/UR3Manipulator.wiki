@@ -38,3 +38,16 @@ Install the drivers:
 sudo ./install_drivers.sh 
 ```
 Restart your system.
+
+## Running Code in Code Composer Studio in Linux:
+
+Executing code in CCS in Linux is very similar to that in Windows. But, keep one thing in mind, Windows uses backslashes, just as DOS did. For example, the path to a user's directory on Windows is `C:\Users\Name`. However, Linux uses forward slashes and the path to a user's home directory is `/home/name`.
+
+So, before executing code in CCS in Linux, check the #include statements and make sure that the path consists forward slashes. For example,
+```c++
+// The following include statement will work on Windows
+#include "..\inc\TExaS.h"
+
+// The following include statement will work on Linux
+#include "../inc/TExaS.h"
+```
